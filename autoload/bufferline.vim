@@ -22,7 +22,7 @@ function! s:fixed_position_modify(items)
 endfunction
 
 function! s:apply_window_rotation(line, current_buffer_pos)
-    let width = &columns - 12
+    let width = &columns - 13
     if g:bufferline_rotate == 2
         let current_buffer_start = a:current_buffer_pos[0]
         let current_buffer_end = a:current_buffer_pos[1]
@@ -63,7 +63,7 @@ function! s:echo()
     let last_buffer    = bufnr('$')
     let added_buffer   = 1
 
-    " 12 is magical and is the threshold for when it doesn't wrap text anymore
+    " 13 is magical and is the threshold for when it doesn't wrap text anymore
     let items = []
     for i in range(1, last_buffer)
         if bufexists(i) && buflisted(i)
@@ -137,7 +137,7 @@ function! s:echo()
     endif
 
     let built = ''
-    let width = &columns - 12
+    let width = &columns - 13
     let current_buffer_pos = [-1, -1]
 
     for item in items
@@ -173,7 +173,7 @@ function! s:echo()
 
     if g:bufferline_rotate == 2
         let display_line = s:apply_window_rotation(built, current_buffer_pos)
-        let max_width = &columns - 12
+        let max_width = &columns - 13
 
         let display_pos = 0
         let visible_chars = 0
