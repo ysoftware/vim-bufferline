@@ -58,6 +58,7 @@ function! s:echo()
     endif
 
     redraw
+    echo ''
 
     let current_buffer = bufnr('%')
     let last_buffer    = bufnr('$')
