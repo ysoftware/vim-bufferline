@@ -229,6 +229,10 @@ function! s:refresh(updatetime)
     autocmd bufferline CursorHold * call s:cursorhold_callback()
 endfunction
 
+function! bufferline#refresh() abort
+    call s:echo()
+endfunction
+
 function! bufferline#init_echo()
     augroup bufferline
         au!
